@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="ServiceNow VA Automation Suite" parallel="none" verbose="2">
+
+    <test name="VA Launch Tests" preserve-order="true">
+        <classes>
+            <class name="tests.VATest">
+                <methods>
+                    <include name="tc001_listIncidents_happyPath"/>
+                    <include name="tc002_listIncidents_alternateUtterances"/>
+                    <include name="tc003_listIncidents_matchesAPI"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
