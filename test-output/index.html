@@ -51,7 +51,7 @@
               <ul>
                 <li>
                   <a href="#" panel-name="test-xml-Default_suite" class="navigator-link ">
-                    <span>C:\Users\vipul\AppData\Local\Temp\testng-eclipse--500665255\testng-customsuite.xml</span>
+                    <span>C:\Users\vipul\AppData\Local\Temp\testng-eclipse-1927252426\testng-customsuite.xml</span>
                   </a> <!-- navigator-link  -->
                 </li>
                 <li>
@@ -135,15 +135,10 @@
                   <a name="tc01_VA_fullFlow_incidentsMatchAPI_andAddComment">
                   </a> <!-- tc01_VA_fullFlow_incidentsMatchAPI_andAddComment -->
                   <span class="method-name">tc01_VA_fullFlow_incidentsMatchAPI_andAddComment</span>
-                  <div class="stack-trace">org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.cssSelector: .sn-cs-message-text, .sn-va-bot-message-text, [class*=&apos;message-text&apos;], [class*=&apos;bot-msg&apos;] (tried for 25 second(s) with 500 milliseconds interval)
-Build info: version: &apos;4.18.1&apos;, revision: &apos;b1d3319b48&apos;
-System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;16.0.2&apos;
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.165, chrome: {chromedriverVersion: 146.0.7680.165 (4b989da09e1..., userDataDir: C:\Users\vipul\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54347}, goog:processID: 20528, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54347/devtoo..., se:cdpVersion: 146.0.7680.165, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: d1cac522d21999daba9b8448d1fade8e
-	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
-	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
-	at tests.VATest.tc01_VA_fullFlow_incidentsMatchAPI_andAddComment(VATest.java:83)
+                  <div class="stack-trace">java.lang.AssertionError: [FAIL] Could not click &apos;Incident&apos; button via any strategy.
+	at org.testng.Assert.fail(Assert.java:99)
+	at tests.VATest.clickIncidentType(VATest.java:421)
+	at tests.VATest.tc01_VA_fullFlow_incidentsMatchAPI_andAddComment(VATest.java:118)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:78)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -181,15 +176,11 @@ Session ID: d1cac522d21999daba9b8448d1fade8e
                   <a name="tc02_API_incidentNumbers_exactMatchUI">
                   </a> <!-- tc02_API_incidentNumbers_exactMatchUI -->
                   <span class="method-name">tc02_API_incidentNumbers_exactMatchUI</span>
-                  <div class="stack-trace">org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.xpath: //*[contains(text(),&apos;Check IT Ticket Status&apos;)] (tried for 25 second(s) with 500 milliseconds interval)
-Build info: version: &apos;4.18.1&apos;, revision: &apos;b1d3319b48&apos;
-System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;16.0.2&apos;
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.165, chrome: {chromedriverVersion: 146.0.7680.165 (4b989da09e1..., userDataDir: C:\Users\vipul\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57303}, goog:processID: 4820, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57303/devtoo..., se:cdpVersion: 146.0.7680.165, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: ecb7f82001d569f6a06b2075378451be
-	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
-	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
-	at tests.VATest.tc02_API_incidentNumbers_exactMatchUI(VATest.java:166)
+                  <div class="stack-trace">java.lang.AssertionError: [FAIL] &apos;Show me everything&apos; not found. expected object to not be null
+	at org.testng.Assert.fail(Assert.java:99)
+	at org.testng.Assert.assertNotNull(Assert.java:942)
+	at tests.VATest.clickShowMeEverything(VATest.java:488)
+	at tests.VATest.tc02_API_incidentNumbers_exactMatchUI(VATest.java:195)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:78)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -227,7 +218,7 @@ Session ID: ecb7f82001d569f6a06b2075378451be
         </div> <!-- panel Default_suite -->
         <div panel-name="test-xml-Default_suite" class="panel">
           <div class="main-panel-header rounded-window-top">
-            <span class="header-content">C:\Users\vipul\AppData\Local\Temp\testng-eclipse--500665255\testng-customsuite.xml</span>
+            <span class="header-content">C:\Users\vipul\AppData\Local\Temp\testng-eclipse-1927252426\testng-customsuite.xml</span>
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <pre>
@@ -278,18 +269,18 @@ data.addColumn('string', 'Class');
 data.addColumn('number', 'Time (ms)');
 data.addRows(2);
 data.setCell(0, 0, 0)
-data.setCell(0, 1, 'tc02_API_incidentNumbers_exactMatchUI')
+data.setCell(0, 1, 'tc01_VA_fullFlow_incidentsMatchAPI_andAddComment')
 data.setCell(0, 2, 'tests.VATest')
-data.setCell(0, 3, 70479);
+data.setCell(0, 3, 157914);
 data.setCell(1, 0, 1)
-data.setCell(1, 1, 'tc01_VA_fullFlow_incidentsMatchAPI_andAddComment')
+data.setCell(1, 1, 'tc02_API_incidentNumbers_exactMatchUI')
 data.setCell(1, 2, 'tests.VATest')
-data.setCell(1, 3, 46348);
+data.setCell(1, 3, 115531);
 window.suiteTableData['Default_suite']= { tableData: data, tableDiv: 'times-div-Default_suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 1 minutes</span>
+              <span class="suite-total-time">Total running time: 4 minutes</span>
               <div id="times-div-Default_suite">
               </div> <!-- times-div-Default_suite -->
             </div> <!-- times-div -->
@@ -324,25 +315,25 @@ return data;
                 <img src="failed.png">
                 </img>
                 <span class="method-name">tc01_VA_fullFlow_incidentsMatchAPI_andAddComment</span>
-                <span class="method-start">32234 ms</span>
+                <span class="method-start">31919 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">teardown</span>
-                <span class="method-start">78590 ms</span>
+                <span class="method-start">189838 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
                 <span class="method-name">setup</span>
-                <span class="method-start">78944 ms</span>
+                <span class="method-start">190330 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
                 <img src="failed.png">
                 </img>
                 <span class="method-name">tc02_API_incidentNumbers_exactMatchUI</span>
-                <span class="method-start">102838 ms</span>
+                <span class="method-start">210042 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">teardown</span>
-                <span class="method-start">173320 ms</span>
+                <span class="method-start">325574 ms</span>
               </div> <!-- configuration-method after -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->
