@@ -40,7 +40,10 @@ public class VATest {
 
     @AfterMethod
     public void teardown() {
-        if (driver != null) driver.quit();
+        if (driver != null) {
+        	endConversation();
+        	driver.quit();    
+        }
     }
 
     private void login() {
@@ -143,18 +146,24 @@ public class VATest {
             "return host.shadowRoot.querySelector('textarea.sn-chat-input-element');");
         return (el != null) ? el : null;
     });
-
-    Assert.assertNotNull(inputBox, "[FAIL] Comment input textarea not found in shadow DOM");
-
-
-    js.executeScript("arguments[0].focus();", inputBox);
-    sleep(300);
-    inputBox.sendKeys("Automation test comment " + System.currentTimeMillis());
-    sleep(300);
-
     
-    inputBox.sendKeys(Keys.ENTER);
-    sleep(500);
+    Assert.assertNotNull(inputBox, "[FAIL] Comment input textarea not found in shadow DOM");
+    String comment = "Automation test comment " + System.currentTimeMillis();
+    js.executeScript(
+        "var el = arguments[0];" +
+        "el.focus();" +
+        "el.value = arguments[1];" +
+        "el.dispatchEvent(new Event('input',  {bubbles:true}));" +
+        "el.dispatchEvent(new Event('change', {bubbles:true}));",
+        inputBox, comment);
+    sleep(400);
+    
+    js.executeScript(
+    	    "var el = arguments[0];" +
+    	    "el.dispatchEvent(new KeyboardEvent('keydown', {key:'Enter', code:'Enter', keyCode:13, which:13, bubbles:true}));" +
+    	    "el.dispatchEvent(new KeyboardEvent('keyup',   {key:'Enter', code:'Enter', keyCode:13, which:13, bubbles:true}));",
+    	    inputBox);
+    	sleep(500);
 
     System.out.println("[UI] Comment submitted via shadow DOM textarea");
 
@@ -165,36 +174,11 @@ public class VATest {
         Assert.assertFalse(succeeded, "Comment unexpectedly succeeded — known bug may be fixed!");
         System.out.println("[KNOWN BUG CONFIRMED] Add comment failed as expected: " + lastMsg);
     }
-
-	
-	/*
-	 * @Test public void tc02_API_incidentNumbers_exactMatchUI() {
-	 * 
-	 * List<String> apiIncidents = getOpenIncidentNumbersFromAPI();
-	 * System.out.println("[API] Incidents: " + apiIncidents);
-	 * 
-	 * openChatIfClosed(); sleep(3000); switchToVAIframe(); sleep(2000);
-	 * clickShowMeEverything(); sleep(3000);
-	 * clickTopicByShadowDOM("Check IT Ticket Status"); sleep(2500);
-	 * clickPickerMessageItem("incident"); sleep(2500);
-	 * 
-	 * List<String> uiIncidents = getIncidentNumbersFromPickerItems();
-	 * System.out.println("[UI]  Incidents: " + uiIncidents);
-	 * 
-	 * Assert.assertEquals(uiIncidents.size(), apiIncidents.size(),
-	 * "Count mismatch — UI: " + uiIncidents.size() + " | API: " +
-	 * apiIncidents.size()); for (String ui : uiIncidents)
-	 * Assert.assertTrue(apiIncidents.contains(ui), "[FAIL] " + ui + " not in API");
-	 * for (String api : apiIncidents) Assert.assertTrue(uiIncidents.contains(api),
-	 * "[FAIL] " + api + " not in UI");
-	 * System.out.println("[PASS] Exact match — all " + uiIncidents.size() +
-	 * " incidents match API"); }
-	 */
-
+    
    private void clickPickerMessageItem(String value) {
     System.out.println("[PICKER] Clicking item value='" + value + "'");
 
-    // S1: Deep pierce through ALL shadow roots — handles now-chat-message > sn-chat-control-text-picker > item
+    // S1: Deep pierce through ALL shadow roots
     try {
         WebElement el = (WebElement) js.executeScript(
             "function deepFind(root, val) {" +
@@ -222,11 +206,9 @@ public class VATest {
     } catch (Exception e) {
         System.out.println("[PICKER] S1 failed: " + e.getMessage());
     }
-
-    // S2: Target sn-chat-control-text-picker shadow root directly (matches screenshot exactly)
+    
     try {
         List<WebElement> hosts = driver.findElements(By.cssSelector("sn-chat-control-text-picker"));
-        // Iterate in reverse — last host = most recently rendered picker (the Yes/No prompt)
         for (int i = hosts.size() - 1; i >= 0; i--) {
             WebElement el = (WebElement) js.executeScript(
                 "var sr = arguments[0].shadowRoot;" +
@@ -243,7 +225,6 @@ public class VATest {
         System.out.println("[PICKER] S2 failed: " + e.getMessage());
     }
 
-    // S3: aria-label fallback (aria-label="Yes" is present in the HTML per screenshot)
     try {
         Map<String, String> labelMap = new HashMap<>();
         labelMap.put("true",        "Yes");
@@ -292,7 +273,7 @@ public class VATest {
             if (!incidents.isEmpty()) return incidents;
         } catch (Exception ignored) {}
 
-        // Shadow pierce fallback
+ 
         try {
             String allText = (String) js.executeScript(
                     "function getAll(root) {" +
@@ -488,5 +469,47 @@ public class VATest {
     private void sleep(long ms) {
         try { Thread.sleep(ms); }
         catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+    }
+    
+    private void endConversation() {
+        try {
+            driver.switchTo().defaultContent();
+            WebElement endBtn = new WebDriverWait(driver, Duration.ofSeconds(10)).until(d -> {
+                WebElement el = (WebElement) js.executeScript(
+                    "var host = document.querySelector('sn-component-va-web-client');" +
+                    "if (!host || !host.shadowRoot) return null;" +
+                    "return host.shadowRoot.querySelector('div.menu-item.new-conversation-clicker');");
+                return (el != null) ? el : null;
+            });
+
+            js.executeScript("arguments[0].click();", endBtn);
+            System.out.println("[UI] Clicked 'End conversation' button");
+            sleep(1500);
+            try {
+                WebElement confirmBtn = new WebDriverWait(driver, Duration.ofSeconds(5)).until(d -> {
+                    WebElement el = (WebElement) js.executeScript(
+                        "var host = document.querySelector('sn-component-va-web-client');" +
+                        "if (!host || !host.shadowRoot) return null;" +
+                        // Confirmation modal button
+                        "var modal = host.shadowRoot.querySelector('[role=\"alertdialog\"]');" +
+                        "if (!modal) return null;" +
+                        "var btns = modal.querySelectorAll('[role=\"button\"], button');" +
+                        "for (var i = 0; i < btns.length; i++) {" +
+                        "  var t = btns[i].textContent.trim().toLowerCase();" +
+                        "  if (t === 'end' || t === 'yes' || t === 'confirm') return btns[i];" +
+                        "}" +
+                        "return null;");
+                    return (el != null) ? el : null;
+                });
+                js.executeScript("arguments[0].click();", confirmBtn);
+                System.out.println("[UI] Confirmed end conversation dialog");
+                sleep(1000);
+            } catch (Exception e) {
+                System.out.println("[UI] No confirmation dialog appeared — continuing");
+            }
+
+        } catch (Exception e) {
+            System.out.println("[WARN] endConversation failed (non-fatal): " + e.getMessage());
+        }
     }
 }
